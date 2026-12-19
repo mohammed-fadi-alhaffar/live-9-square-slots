@@ -17,7 +17,7 @@ header{display:flex;align-items:center;gap:10px;padding:14px 14px 8px}
 .dot{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.25;transform:scale(.7)}}
 .meta{display:flex;gap:8px;padding:2px 14px 10px;color:#bbf7d0;font-size:13px}.meta span{background:#ffffff12;border-radius:999px;padding:4px 10px}
 h1{font-size:19px;margin:0;padding:0 14px 10px}h1 em{color:#4ade80;font-style:normal}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-flow:dense;gap:6px;padding:0 8px}.hint{margin:0;padding:0 14px 10px;color:#86efac;font-size:13px}.slot.enlarged{grid-column:span 2;grid-row:span 2;z-index:1;box-shadow:inset 0 0 0 3px #4ade80,0 0 24px #22c55e99}.slot.enlarged .name{font-size:15px;padding:5px 12px}.zoom{position:absolute;bottom:8px;inset-inline-end:8px;background:#0009;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-size:14px}.slot.enlarged .zoom{background:#16a34a}
 .slot{position:relative;aspect-ratio:1/1;border-radius:16px;overflow:hidden;border:1px solid #4ade8040;background:linear-gradient(160deg,#166534,#052e16);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:transform .15s}
 .slot:hover{transform:scale(1.02)}.slot:nth-child(2n){background:linear-gradient(160deg,#15803d,#052e16)}.slot:nth-child(3n){background:linear-gradient(160deg,#14532d,#022c22)}
 .slot .face{width:34%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:clamp(20px,7vw,34px);font-weight:900;background:linear-gradient(135deg,#bbf7d0,#22c55e);color:#052e16;border:3px solid #dcfce7}
@@ -41,7 +41,7 @@ h1{font-size:19px;margin:0;padding:0 14px 10px}h1 em{color:#4ade80;font-style:no
 <div class="live"><span class="dot"></span>LIVE</div>
 </header>
 <div class="meta"><span>👁 <b id="viewers">1,248</b> مشاهد</span><span>⏱ <b id="timer">00:00</b></span><span>🟢 9 خانات</span></div>
-<h1>بث مباشر <em>بتسع خانات مربعة</em> بأسلوب TikTok</h1>
+<h1>بث مباشر <em>بتسع خانات مربعة</em> بأسلوب TikTok</h1><p class="hint">انقر أي خانة لتكبيرها إلى 4 مربعات (2×2) مع بقاء بقية الخانات — وانقرها مجددًا للتصغير</p>
 <section class="grid" id="grid" aria-label="تسع خانات مربعة للبث المباشر"></section>
 <section class="comments" id="comments">
 <p><b>سارة:</b> الأخضر رائع! 💚</p>
@@ -56,13 +56,13 @@ h1{font-size:19px;margin:0;padding:0 14px 10px}h1 em{color:#4ade80;font-style:no
 </main>
 <script>
 const names=['المضيف','ليان','كريم','نور','يوسف','مريم'];
-const grid=document.getElementById('grid');
+const grid=document.getElementById('grid');const slots=[];function restoreOrder(){slots.forEach(s=>grid.appendChild(s))}function toggleEnlarge(s){const was=s.classList.contains('enlarged');slots.forEach(x=>{x.classList.remove('enlarged');x.setAttribute('aria-pressed','false')});restoreOrder();if(!was){s.classList.add('enlarged');s.setAttribute('aria-pressed','true');grid.prepend(s)}}
 for(let i=0;i<9;i++){
- const s=document.createElement('article');
- if(i<names.length){s.className='slot'+(i%3===0?' speaking':'');s.innerHTML=`<span class="num">${i+1}</span><span class="mic">🎙️</span><div class="face">${names[i][0]}</div><span class="name">${names[i]}</span>`;}
+ const s=document.createElement('article');s.tabIndex=0;s.setAttribute('role','button');s.setAttribute('aria-pressed','false');s.title='انقر للتكبير إلى 4 مربعات';s.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();s.click()}};slots.push(s);
+ if(i<names.length){s.className='slot'+(i%3===0?' speaking':'');s.innerHTML=`<span class="num">${i+1}</span><span class="mic">🎙️</span><div class="face">${names[i][0]}</div><span class="name">${names[i]}</span><span class="zoom">⛶</span>`;s.onclick=()=>toggleEnlarge(s);}
  else{s.className='slot empty';s.innerHTML=`<span class="num">${i+1}</span><div class="plus">+</div><span class="name">خانة فارغة — انضم</span>`;
   s.title='انقر للانضمام إلى هذه الخانة';
-  s.onclick=()=>{s.className='slot speaking';s.innerHTML=`<span class="num">${i+1}</span><span class="mic">🎙️</span><div class="face">أ</div><span class="name">أنت</span>`;addComment('النظام','انضممت إلى الخانة '+(i+1)+' 💚');};}
+  s.onclick=()=>{s.className='slot speaking';s.innerHTML=`<span class="num">${i+1}</span><span class="mic">🎙️</span><div class="face">أ</div><span class="name">أنت</span><span class="zoom">⛶</span>`;s.title='انقر للتكبير إلى 4 مربعات';s.onclick=()=>toggleEnlarge(s);addComment('النظام','انضممت إلى الخانة '+(i+1)+' 💚');};}
  grid.appendChild(s);
 }
 let viewers=1248,likes=12400,sec=0;
