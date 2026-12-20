@@ -23,13 +23,13 @@
 .btn{border:0;cursor:pointer;font:inherit;font-weight:800;border-radius:999px;padding:11px 14px;background:#22c55e;color:#052e16}.icon{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff14;color:#fff;font-size:19px;cursor:pointer;flex:none}
 .heart{position:fixed;bottom:84px;inset-inline-end:28px;font-size:26px;pointer-events:none;animation:float 2.2s ease-out forwards;z-index:9}@keyframes float{to{transform:translateY(-260px) rotate(14deg);opacity:0}}
 @media(min-width:700px){.phone{margin:22px auto;min-height:calc(100dvh - 44px);border-radius:28px;overflow:hidden;border:1px solid #4ade8040}}
-</style>
-</head>
+.members{display:flex;gap:8px;padding:10px 10px 2px;overflow-x:auto;scrollbar-width:none}.members::-webkit-scrollbar{display:none}.member{flex:0 0 58px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#052e16aa;border:1px solid #4ade8055;border-radius:14px;padding:5px 2px}.member .photo{position:relative;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px;font-weight:800;color:#052e16;background:linear-gradient(145deg,#bbf7d0,#4ade80)}.member:nth-child(2n) .photo{background:linear-gradient(145deg,#fef9c3,#86efac)}.member:nth-child(3n) .photo{background:linear-gradient(145deg,#bae6fd,#4ade80)}.member .dot{position:absolute;top:-3px;inset-inline-end:-3px;width:11px;height:11px;border-radius:50%;background:#22c55e;border:2px solid #021207}.member .dot.off{background:#94a3b8}.member .mname{max-width:100%;font-size:11px;font-weight:700;line-height:1;color:#dcfce7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} </style>
+</style></head>
 <body>
 <main class="phone">
 <section class="grid" id="grid" aria-label="تسع خانات مربعة للبث المباشر"></section>
-<section class="comments" id="comments">
-<p><b>سارة:</b> الأخضر رائع! 💚</p>
+<section class="members" aria-label="قائمة الأعضاء"><div class="member" title="ليان — متصل"><span class="photo">ل<span class="dot"></span></span><span class="mname">ليان</span></div><div class="member" title="كريم — متصل"><span class="photo">ك<span class="dot"></span></span><span class="mname">كريم</span></div><div class="member" title="نور — متصل"><span class="photo">ن<span class="dot"></span></span><span class="mname">نور</span></div><div class="member" title="يوسف — متصل"><span class="photo">ي<span class="dot"></span></span><span class="mname">يوسف</span></div><div class="member" title="مريم — متصل"><span class="photo">م<span class="dot"></span></span><span class="mname">مريم</span></div><div class="member" title="سارة — متصل"><span class="photo">س<span class="dot"></span></span><span class="mname">سارة</span></div><div class="member" title="عمر — متصل"><span class="photo">ع<span class="dot"></span></span><span class="mname">عمر</span></div><div class="member" title="هيا — غير متصل"><span class="photo">ه<span class="dot off"></span></span><span class="mname">هيا</span></div></section> <section class="comments" id="comments">
+<section class="comments" id="comments"><p><b>سارة:</b> الأخضر رائع! 💚</p>
 <p><b>عمر:</b> انضممت إلى الخانة التالية</p>
 </section>
 <form class="bar" id="form">
