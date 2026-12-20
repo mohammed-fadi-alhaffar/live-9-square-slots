@@ -8,16 +8,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;background:radial-gradient(900px 600px at 50% -10%,#14532d,#02120a 65%);color:#ecfdf5;min-height:100dvh}
 .phone{max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;background:linear-gradient(180deg,#052e16,#02120a 55%,#010a05);box-shadow:0 0 60px #22c55e33}
-header{display:flex;align-items:center;gap:10px;padding:14px 14px 8px}
-.host{display:flex;align-items:center;gap:9px;background:#ffffff14;border:1px solid #4ade8033;border-radius:999px;padding:4px 12px 4px 4px}
-[dir=rtl] .host{padding:4px 4px 4px 12px}
-.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,#4ade80,#15803d);color:#052e16;border:2px solid #bbf7d0}
-.host b{display:block;font-size:14px;line-height:1.1}.host small{color:#86efac;font-size:11px}
-.live{margin-inline-start:auto;background:#16a34a;color:#fff;font-weight:900;letter-spacing:.08em;font-size:12px;padding:6px 10px;border-radius:7px;display:flex;gap:6px;align-items:center}
-.dot{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.25;transform:scale(.7)}}
-.meta{display:flex;gap:8px;padding:2px 14px 10px;color:#bbf7d0;font-size:13px}.meta span{background:#ffffff12;border-radius:999px;padding:4px 10px}
-h1{font-size:19px;margin:0;padding:0 14px 10px}h1 em{color:#4ade80;font-style:normal}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-flow:dense;gap:6px;padding:0 8px}.hint{margin:0;padding:0 14px 10px;color:#86efac;font-size:13px}.slot.enlarged{grid-column:span 2;grid-row:span 2;z-index:1;box-shadow:inset 0 0 0 3px #4ade80,0 0 24px #22c55e99}.slot.enlarged .name{font-size:15px;padding:5px 12px}.zoom{position:absolute;bottom:8px;inset-inline-end:8px;background:#0009;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-size:14px}.slot.enlarged .zoom{background:#16a34a}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-flow:dense;gap:6px;padding:14px 8px 0}.slot.enlarged{grid-column:span 2;grid-row:span 2;z-index:1;box-shadow:inset 0 0 0 3px #4ade80,0 0 24px #22c55e99}.slot.enlarged .name{font-size:15px;padding:5px 12px}.zoom{position:absolute;bottom:8px;inset-inline-end:8px;background:#0009;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-size:14px}.slot.enlarged .zoom{background:#16a34a}
 .slot{position:relative;aspect-ratio:1/1;border-radius:16px;overflow:hidden;border:1px solid #4ade8040;background:linear-gradient(160deg,#166534,#052e16);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:transform .15s}
 .slot:hover{transform:scale(1.02)}.slot:nth-child(2n){background:linear-gradient(160deg,#15803d,#052e16)}.slot:nth-child(3n){background:linear-gradient(160deg,#14532d,#022c22)}
 .slot .face{width:34%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:clamp(20px,7vw,34px);font-weight:900;background:linear-gradient(135deg,#bbf7d0,#22c55e);color:#052e16;border:3px solid #dcfce7}
@@ -36,12 +27,6 @@ h1{font-size:19px;margin:0;padding:0 14px 10px}h1 em{color:#4ade80;font-style:no
 </head>
 <body>
 <main class="phone">
-<header>
-<div class="host"><div class="avatar">م</div><div><b>المضيف</b><small id="likes">12.4K إعجاب</small></div></div>
-<div class="live"><span class="dot"></span>LIVE</div>
-</header>
-<div class="meta"><span>👁 <b id="viewers">1,248</b> مشاهد</span><span>⏱ <b id="timer">00:00</b></span><span>🟢 9 خانات</span></div>
-<h1>بث مباشر <em>بتسع خانات مربعة</em> بأسلوب TikTok</h1><p class="hint">انقر أي خانة لتكبيرها إلى 4 مربعات (2×2) مع بقاء بقية الخانات — وانقرها مجددًا للتصغير</p>
 <section class="grid" id="grid" aria-label="تسع خانات مربعة للبث المباشر"></section>
 <section class="comments" id="comments">
 <p><b>سارة:</b> الأخضر رائع! 💚</p>
@@ -65,11 +50,8 @@ for(let i=0;i<9;i++){
   s.onclick=()=>{s.className='slot speaking';s.innerHTML=`<span class="num">${i+1}</span><span class="mic">🎙️</span><div class="face">أ</div><span class="name">أنت</span><span class="zoom">⛶</span>`;s.title='انقر للتكبير إلى 4 مربعات';s.onclick=()=>toggleEnlarge(s);addComment('النظام','انضممت إلى الخانة '+(i+1)+' 💚');};}
  grid.appendChild(s);
 }
-let viewers=1248,likes=12400,sec=0;
-const fmt=n=>n.toLocaleString('ar-EG');
-setInterval(()=>{sec++;document.getElementById('timer').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');viewers=Math.max(900,viewers+Math.round((Math.random()-.42)*36));document.getElementById('viewers').textContent=fmt(viewers);},1000);
 function floatHeart(t='💚'){const h=document.createElement('span');h.className='heart';h.textContent=t;h.style.insetInlineEnd=(18+Math.random()*44)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),2300);}
-document.getElementById('like').onclick=()=>{likes++;document.getElementById('likes').textContent=fmt(likes)+' إعجاب';floatHeart();};
+document.getElementById('like').onclick=()=>floatHeart();
 document.getElementById('gift').onclick=()=>{floatHeart('🎁');addComment('أنت','أرسلت هدية 🎁');};
 function addComment(who,text){const p=document.createElement('p');const b=document.createElement('b');b.textContent=who+': ';p.append(b,document.createTextNode(text));const c=document.getElementById('comments');c.appendChild(p);while(c.children.length>4)c.firstChild.remove();}
 document.getElementById('form').onsubmit=e=>{e.preventDefault();const v=document.getElementById('input').value.trim();if(v){addComment('أنت',v);document.getElementById('input').value='';}};
