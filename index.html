@@ -3,58 +3,73 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>بث مباشر — 9 خانات مربعة</title>
-<meta name="description" content="بث مباشر بتسع خانات مربعة بأسلوب TikTok وباللون الأخضر">
+<title>بث مباشر — المضيف يسارًا والضيوف يمينًا</title>
+<meta name="description" content="بث مباشر: المضيف كبير على اليسار بمساحة ثمانية مربعات، والضيوف في مربعات صغيرة على اليمين">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;background:radial-gradient(900px 600px at 50% -10%,#14532d,#02120a 65%);color:#ecfdf5;min-height:100dvh}
-.phone{max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;background:linear-gradient(180deg,#052e16,#02120a 55%,#010a05);box-shadow:0 0 60px #22c55e33}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-flow:dense;gap:6px;padding:14px 8px 0}.slot.enlarged{grid-column:span 2;grid-row:span 2;z-index:1;box-shadow:inset 0 0 0 3px #4ade80,0 0 24px #22c55e99}.slot.enlarged .name{font-size:15px;padding:5px 12px}.zoom{position:absolute;bottom:8px;inset-inline-end:8px;background:#0009;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-size:14px}.slot.enlarged .zoom{background:#16a34a}
-.slot{position:relative;aspect-ratio:1/1;border-radius:16px;overflow:hidden;border:1px solid #4ade8040;background:linear-gradient(160deg,#166534,#052e16);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:transform .15s}
-.slot:hover{transform:scale(1.02)}.slot:nth-child(2n){background:linear-gradient(160deg,#15803d,#052e16)}.slot:nth-child(3n){background:linear-gradient(160deg,#14532d,#022c22)}
-.slot .face{width:34%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:clamp(20px,7vw,34px);font-weight:900;background:linear-gradient(135deg,#bbf7d0,#22c55e);color:#052e16;border:3px solid #dcfce7}
-.slot.speaking{box-shadow:inset 0 0 0 3px #4ade80,0 0 18px #22c55e88}.slot.speaking .face{animation:ring 1.2s infinite}@keyframes ring{50%{box-shadow:0 0 0 8px #4ade8044}}
-.name{position:absolute;bottom:8px;inset-inline-start:8px;background:#000a;padding:3px 8px;border-radius:999px;font-size:12px;max-width:88%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;background:#02120a;color:#ecfdf5}
+.phone{max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(120% 60% at 50% 0,#14532d 0,#052e16 55%,#02120a 100%)}
+.top{display:flex;align-items:center;gap:10px;padding:14px 16px 4px}.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#4ade80,#166534);font-size:22px;border:2px solid #bbf7d0}.top h1{font-size:17px;margin:0}.top small{color:#bbf7d0}.live{margin-inline-start:auto;background:#dc2626;color:#fff;font-weight:800;padding:4px 10px;border-radius:6px;font-size:12px}.viewers{background:#0009;padding:4px 10px;border-radius:999px;font-size:12px}
+.hint{margin:4px 16px 0;color:#bbf7d0;font-size:12.5px}
+.grid{display:grid;direction:ltr;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:6px;padding:14px 8px 6px}
+.slot{position:relative;direction:rtl;aspect-ratio:1/1;border-radius:16px;overflow:hidden;border:1px solid #4ade8066;background:linear-gradient(160deg,#166534,#052e16);display:grid;place-items:center;cursor:pointer;transition:transform .18s,box-shadow .18s;color:inherit;font:inherit;padding:0}
+.slot.host{grid-column:1/3;grid-row:1/5;aspect-ratio:auto;border:2px solid #4ade80;background:linear-gradient(165deg,#22c55e,#14532d 60%,#052e16)}
+.slot:hover{transform:scale(1.02)}.slot:nth-child(2n){background:linear-gradient(160deg,#15803d,#052e16)}
+.slot .face{width:38%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:clamp(22px,7vw,40px);background:#ffffff22;border:2px solid #bbf7d099}
+.slot.host .face{width:46%;font-size:clamp(56px,16vw,92px)}
+.slot.speaking{box-shadow:inset 0 0 0 3px #4ade80,0 0 18px #22c55e88}.slot.speaking .face{animation:pulse 1s infinite alternate}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.08)}}
+.name{position:absolute;bottom:8px;inset-inline-start:8px;background:#000a;padding:3px 8px;border-radius:999px;font-size:12px;font-weight:700}
+.slot.host .name{font-size:15px;padding:5px 12px;bottom:12px;inset-inline-start:12px}
 .mic{position:absolute;top:8px;inset-inline-end:8px;background:#0009;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-size:14px}
 .num{position:absolute;top:8px;inset-inline-start:8px;color:#bbf7d0;font-size:11px;background:#0007;padding:2px 7px;border-radius:999px}
-.slot.empty{background:#052e1688;border:2px dashed #4ade8088;color:#86efac}.slot.empty .plus{width:34%;aspect-ratio:1;border-radius:50%;border:2px dashed #4ade80;display:grid;place-items:center;font-size:30px}
-.comments{padding:12px 14px 4px;display:grid;gap:7px;font-size:13px}.comments p{margin:0;background:#ffffff10;align-self:start;padding:6px 10px;border-radius:12px}.comments b{color:#4ade80}
-.bar{margin-top:auto;display:flex;gap:8px;align-items:center;padding:12px;background:#010a05cc;backdrop-filter:blur(8px);position:sticky;bottom:0}
-.bar input{flex:1;min-width:0;background:#ffffff14;border:1px solid #4ade8033;color:#fff;border-radius:999px;padding:11px 14px;font:inherit}.bar input::placeholder{color:#a7f3d0}
-.btn{border:0;cursor:pointer;font:inherit;font-weight:800;border-radius:999px;padding:11px 14px;background:#22c55e;color:#052e16}.icon{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff14;color:#fff;font-size:19px;cursor:pointer;flex:none}
-.heart{position:fixed;bottom:84px;inset-inline-end:28px;font-size:26px;pointer-events:none;animation:float 2.2s ease-out forwards;z-index:9}@keyframes float{to{transform:translateY(-260px) rotate(14deg);opacity:0}}
-@media(min-width:700px){.phone{margin:22px auto;min-height:calc(100dvh - 44px);border-radius:28px;overflow:hidden;border:1px solid #4ade8040}}
-  </style>
+.slot.empty{background:#052e1688;border:2px dashed #4ade8088;color:#86efac}.slot.empty .plus{width:38%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:30px;border:2px dashed #4ade8088}
+.comments{padding:12px 14px 4px;display:grid;gap:7px;font-size:13px}.comments p{margin:0;background:#0007;border:1px solid #4ade8022;padding:7px 10px;border-radius:12px;width:fit-content;max-width:92%}.comments b{color:#86efac}
+.bar{margin-top:auto;display:flex;gap:8px;align-items:center;padding:12px;background:#010a05cc;backdrop-filter:blur(8px)}
+.bar input{flex:1;min-width:0;background:#ffffff14;border:1px solid #4ade8033;color:#fff;border-radius:999px;padding:11px 14px;font:inherit;outline:none}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:800;border-radius:999px;padding:11px 14px;background:#22c55e;color:#052e16}.btn.ghost{background:#ffffff1a;color:#fff}
+.heart{position:fixed;bottom:84px;inset-inline-end:28px;font-size:26px;pointer-events:none;animation:float 2.4s ease-out forwards}
+@keyframes float{to{transform:translateY(-260px) rotate(14deg);opacity:0}}
+@media(min-width:700px){.phone{margin:22px auto;min-height:calc(100dvh - 44px);border-radius:28px;overflow:hidden;box-shadow:0 24px 80px #000c}}
+</style>
 </head>
 <body>
 <main class="phone">
-<section class="grid" id="grid" aria-label="تسع خانات مربعة للبث المباشر"></section>
-  <section class="comments" id="comments">
+<header class="top"><div class="avatar">🎙️</div><div><h1>محمد فادي الحفار</h1><small>@mohammed.fadi.alhaffar</small></div><span class="live">LIVE</span><span class="viewers">👁 <span id="viewers">1,248</span></span></header>
+<p class="hint">المضيف كبير على اليسار بنصف الشاشة طوليًا (مساحة ثمانية مربعات)، وبقية الضيوف في مربعات صغيرة بالقسم الثاني على اليمين.</p>
+<section class="grid" id="grid" aria-label="المضيف كبير على اليسار والضيوف في مربعات صغيرة على اليمين"></section>
+<section class="comments" id="comments">
 <p><b>سارة:</b> الأخضر رائع! 💚</p>
 <p><b>عمر:</b> انضممت إلى الخانة التالية</p>
 </section>
 <form class="bar" id="form">
 <input id="input" placeholder="أضف تعليقًا..." autocomplete="off" aria-label="أضف تعليقًا">
 <button class="btn" type="submit">إرسال</button>
-<button class="icon" type="button" id="gift" aria-label="إرسال هدية">🎁</button>
-<button class="icon" type="button" id="like" aria-label="إعجاب">💚</button>
+<button class="btn ghost" type="button" id="heartBtn" aria-label="إعجاب">❤️</button>
+<button class="btn ghost" type="button" id="giftBtn" aria-label="إرسال هدية">🎁</button>
 </form>
 </main>
 <script>
-const names=['المضيف','ليان','كريم','نور','يوسف','مريم'];
-const grid=document.getElementById('grid');const slots=[];function restoreOrder(){slots.forEach(s=>grid.appendChild(s))}function toggleEnlarge(s){const was=s.classList.contains('enlarged');slots.forEach(x=>{x.classList.remove('enlarged');x.setAttribute('aria-pressed','false')});restoreOrder();if(!was){s.classList.add('enlarged');s.setAttribute('aria-pressed','true');grid.prepend(s)}}
-for(let i=0;i<9;i++){
- const s=document.createElement('article');s.tabIndex=0;s.setAttribute('role','button');s.setAttribute('aria-pressed','false');s.title='انقر للتكبير إلى 4 مربعات';s.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();s.click()}};slots.push(s);
- if(i<names.length){s.className='slot'+(i%3===0?' speaking':'');s.innerHTML=`<span class="num">${i+1}</span><span class="mic">🎙️</span><div class="face">${names[i][0]}</div><span class="name">${names[i]}</span><span class="zoom">⛶</span>`;s.onclick=()=>toggleEnlarge(s);}
- else{s.className='slot empty';s.innerHTML=`<span class="num">${i+1}</span><div class="plus">+</div><span class="name">خانة فارغة — انضم</span>`;
-  s.title='انقر للانضمام إلى هذه الخانة';
-  s.onclick=()=>{s.className='slot speaking';s.innerHTML=`<span class="num">${i+1}</span><span class="mic">🎙️</span><div class="face">أ</div><span class="name">أنت</span><span class="zoom">⛶</span>`;s.title='انقر للتكبير إلى 4 مربعات';s.onclick=()=>toggleEnlarge(s);addComment('النظام','انضممت إلى الخانة '+(i+1)+' 💚');};}
- grid.appendChild(s);
-}
-function floatHeart(t='💚'){const h=document.createElement('span');h.className='heart';h.textContent=t;h.style.insetInlineEnd=(18+Math.random()*44)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),2300);}
-document.getElementById('like').onclick=()=>floatHeart();
-document.getElementById('gift').onclick=()=>{floatHeart('🎁');addComment('أنت','أرسلت هدية 🎁');};
-function addComment(who,text){const p=document.createElement('p');const b=document.createElement('b');b.textContent=who+': ';p.append(b,document.createTextNode(text));const c=document.getElementById('comments');c.appendChild(p);while(c.children.length>4)c.firstChild.remove();}
-document.getElementById('form').onsubmit=e=>{e.preventDefault();const v=document.getElementById('input').value.trim();if(v){addComment('أنت',v);document.getElementById('input').value='';}};
+const people=[
+{name:'المضيف',face:'🎙️',host:true},
+{name:'سارة',face:'🌿'},{name:'عمر',face:'⭐'},{name:'ليلى',face:'🌙'},{name:'يوسف',face:'🔥'},{name:'نور',face:'💎'},
+null,null,null];
+const grid=document.getElementById('grid');
+people.forEach((p,i)=>{
+const b=document.createElement('button');b.type='button';
+b.className='slot'+(p&&p.host?' host':'')+(p?'':' empty');
+b.setAttribute('aria-label',p?(p.host?'المضيف الكبير على اليسار':'ضيف: '+p.name):'خانة فارغة — انضم');
+b.innerHTML=p?'<span class="num">'+(i+1)+'</span><span class="mic">🎤</span><span class="face">'+p.face+'</span><span class="name">'+p.name+(p.host?' 👑':'')+'</span>':'<span class="num">'+(i+1)+'</span><span class="plus">+</span><span class="name">انضم</span>';
+b.onclick=()=>{
+if(!p){b.classList.remove('empty');b.innerHTML='<span class="num">'+(i+1)+'</span><span class="mic">🎤</span><span class="face">🙂</span><span class="name">أنت</span>';people[i]={name:'أنت',face:'🙂'};return;}
+document.querySelectorAll('.slot.speaking').forEach(s=>{if(s!==b)s.classList.remove('speaking')});
+b.classList.toggle('speaking');};
+grid.appendChild(b);});
+let viewers=1248;setInterval(()=>{viewers+=Math.floor(Math.random()*21)-8;document.getElementById('viewers').textContent=viewers.toLocaleString('en-US')},3000);
+const comments=document.getElementById('comments');
+document.getElementById('form').onsubmit=e=>{e.preventDefault();const input=document.getElementById('input');const text=input.value.trim();if(!text)return;const p=document.createElement('p');const b=document.createElement('b');b.textContent='أنت: ';p.append(b,document.createTextNode(text));comments.appendChild(p);input.value=''};
+function floatEmoji(emoji){const s=document.createElement('span');s.className='heart';s.textContent=emoji;s.style.insetInlineEnd=(20+Math.random()*70)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),2500)}
+document.getElementById('heartBtn').onclick=()=>floatEmoji('❤️');
+document.getElementById('giftBtn').onclick=()=>{floatEmoji('🎁');const p=document.createElement('p');p.innerHTML='<b>أنت:</b> أرسلت هدية 🎁';comments.appendChild(p)};
 </script>
 </body>
 </html>
