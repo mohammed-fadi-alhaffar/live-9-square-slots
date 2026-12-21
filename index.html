@@ -3,115 +3,181 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>بث مباشر — اسحب المضيف مكان الضيف المكبر فيتبادلان</title>
-<meta name="description" content="بث مباشر أخضر بشاشة ٨×٨: في المعاينة والبث اسحب صورة المضيف بإصبعك وحطها مكان الضيف المكبر فيتبادلان المكان، وأزرار التحكم داخل مربع أسود تحت المعاينة.">
+<title>بث مباشر — الكاميرا والمقاعد التسعة</title>
+<meta name="description" content="بث مرئي بتسعة مقاعد: كاميرا المضيف في المقعد الكبير وضيوف حقيقيون عبر رابط دعوة">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;background:#02120a;color:#fff}
-.phone{width:100%;max-width:none;margin:0;min-height:100dvh;display:flex;flex-direction:column;background:linear-gradient(180deg,#052e16,#02120a)}
-.grid{width:100%;aspect-ratio:8/8;flex:none;display:grid;direction:ltr;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);gap:3px;padding:3px;background:#02120a}
-.slot{position:relative;direction:rtl;grid-column:span 2;grid-row:span 2;min-width:0;min-height:0;border:1px solid #22c55e66;border-radius:14px;background:linear-gradient(160deg,#14532d,#052e16);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;overflow:hidden;transition:transform .15s,box-shadow .15s,filter .15s;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
-.slot.big{grid-column:1/5;grid-row:1/9;border:2px solid #4ade80;box-shadow:inset 0 0 0 3px #4ade80,0 0 22px #22c55e55}
-.slot:hover{transform:scale(1.02)}.slot:nth-child(2n){background:linear-gradient(160deg,#15803d,#052e16)}.slot:nth-child(3n){background:linear-gradient(160deg,#166534,#022c22)}
-.slot.draggable-host{touch-action:none;cursor:grab}
-.slot.dragging{cursor:grabbing;z-index:20;opacity:.97;box-shadow:0 18px 42px #000d,inset 0 0 0 3px #fff}
-.slot.drop-target{filter:brightness(1.35);box-shadow:inset 0 0 0 5px #fff,0 0 28px #22c55e}
-.face{flex:none;width:46%;aspect-ratio:1;min-height:0;overflow:hidden;line-height:.8;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#bbf7d0,#22c55e 55%,#14532d);font-size:clamp(22px,7vw,38px);font-weight:900;color:#052e16;border:3px solid #dcfce7}
-.slot.big .face{width:42%;font-size:clamp(44px,13vw,72px)}
-.slot.speaking{box-shadow:inset 0 0 0 3px #4ade80,0 0 18px #22c55e99;z-index:1}.slot.speaking .face{animation:pulse .7s infinite alternate}
-@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.08)}}
-.name{position:absolute;bottom:8px;inset-inline-start:8px;background:#000a;padding:3px 8px;border-radius:999px;font-size:12px;font-weight:700;max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.slot.big .name{font-size:15px;padding:5px 12px;bottom:12px;inset-inline-start:12px}
-.mic{position:absolute;top:8px;inset-inline-end:8px;background:#0009;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-size:14px}
-.num{position:absolute;top:8px;inset-inline-start:8px;color:#bbf7d0;font-size:11px;background:#0007;padding:2px 6px;border-radius:999px}
-.slot.empty{background:#052e1666;border:2px dashed #4ade8055;color:#86efac}.slot.empty .plus{flex:none;font-size:34px;line-height:1}
-.controls{margin:10px 12px 0;background:#000;border:2px solid #14532d;border-radius:18px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;box-shadow:0 10px 28px #0009}
-.controls input{flex:1 1 150px;min-width:0;background:#ffffff14;border:1px solid #4ade8033;color:#fff;border-radius:999px;padding:11px 14px;font:inherit}
-.btn{border:0;cursor:pointer;font:inherit;font-weight:800;border-radius:999px;padding:11px 14px;background:#22c55e;color:#052e16}.btn.end{background:#dc2626;color:#fff}
-.icon{border:1px solid #4ade8044;cursor:pointer;font:inherit;font-size:18px;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;background:#052e16;color:#fff}
-.hint{margin:0;padding:10px 14px 2px;color:#bbf7d0;font-size:13px;line-height:1.7;text-align:center}
-.comments{padding:14px;display:grid;gap:8px;font-size:13px}.comments p{margin:0;background:#0007;border:1px solid #22c55e33;border-radius:12px;padding:8px 10px}.comments b{color:#4ade80}
-.heart{position:fixed;bottom:84px;inset-inline-end:28px;font-size:26px;pointer-events:none;animation:float 1.8s ease-out forwards;z-index:30}
-@keyframes float{to{transform:translateY(-260px) rotate(14deg);opacity:0}}
-@media(min-width:700px){.phone{margin:0;min-height:100dvh;border-radius:0;overflow:visible;box-shadow:none}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,Arial,sans-serif;background:#04150d;color:#eafff2}
+.wrap{max-width:560px;margin:0 auto;padding:10px}
+.top{display:flex;align-items:center;gap:8px;padding:6px 2px 10px}
+.live-badge{background:#e0245e;color:#fff;font-weight:800;border-radius:8px;padding:3px 10px}
+.top h1{font-size:19px;margin:0;flex:1}.viewers{background:#0d3520;border-radius:20px;padding:4px 12px;font-size:14px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.controls input[type=text]{flex:1;min-width:130px;padding:11px;border-radius:12px;border:1px solid #1e5c3a;background:#0a2a19;color:#fff;font-size:16px}
+button{padding:11px 16px;border:0;border-radius:12px;background:#00c853;color:#04240f;font-weight:800;font-size:16px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}button.ghost{background:#0d3520;color:#b9ffd2}
+#invite{width:100%;padding:10px;border-radius:12px;border:1px dashed #2e7d52;background:#072417;color:#b9ffd2;direction:ltr;text-align:left;font-size:13px;margin-bottom:8px}
+#status{background:#0a2a19;border:1px solid #1e5c3a;border-radius:12px;padding:9px 12px;margin-bottom:10px;font-size:15px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;direction:ltr;grid-auto-rows:calc((min(100vw,560px) - 32px)/3)}
+.seat{position:relative;border-radius:14px;overflow:hidden;direction:rtl;cursor:pointer;border:2px solid rgba(255,255,255,.14);background:linear-gradient(150deg,hsl(var(--h) 75% 42%),hsl(calc(var(--h) + 60) 80% 26%))}
+.seat.big{grid-column:span 2;grid-row:span 2;border-color:#00e676}
+.seat video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s;background:transparent}
+.seat.live video{opacity:1}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;text-align:center;padding:8px;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.ph .face{font-size:clamp(30px,9vw,54px);background:rgba(255,255,255,.22);border-radius:50%;width:1.7em;height:1.7em;display:flex;align-items:center;justify-content:center}
+.seat.big .ph .face{font-size:clamp(52px,16vw,92px)}
+.ph .what{font-size:14px;font-weight:700}.seat.big .ph .what{font-size:18px}
+.ph .sub{font-size:12px;opacity:.92}
+.seat.live .ph{opacity:0}
+.name{position:absolute;bottom:8px;inset-inline-start:8px;background:rgba(0,0,0,.55);color:#fff;border-radius:14px;padding:3px 11px;font-size:13px;font-weight:700;max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seat.big .name{font-size:16px;padding:5px 14px}
+.state{position:absolute;top:8px;inset-inline-start:8px;background:rgba(0,0,0,.45);color:#d8ffe6;border-radius:12px;padding:2px 9px;font-size:12px}
+.seat.live .state{background:#e0245e;color:#fff;font-weight:800}
+.hint{font-size:13px;opacity:.85;margin:9px 2px}
+.comments{background:#072417;border-radius:14px;padding:10px;min-height:64px;max-height:150px;overflow:auto;font-size:15px;line-height:1.9}
+.row{display:flex;gap:8px;margin-top:8px}.row input{flex:1;padding:11px;border-radius:24px;border:1px solid #1e5c3a;background:#0a2a19;color:#fff;font-size:16px}
+.heart{position:fixed;bottom:90px;inset-inline-end:26px;font-size:30px;animation:up 1.6s ease-out forwards;pointer-events:none;z-index:9}
+@keyframes up{to{transform:translateY(-190px);opacity:0}}
 </style>
 </head>
 <body>
-<main class="phone">
-<section class="grid" id="grid" aria-label="المعاينة والبث، شاشة ٨×٨: المكبر على اليسار ٤×٨، وثمانية مربعات صغيرة ٢×٢ على اليمين. اسحب صورة المضيف بإصبعك وحطها مكان الضيف المكبر فيتبادلان المكان."></section>
-<section class="controls" aria-label="المربع الأسود تحت المعاينة وفيه الزر الأحمر والأخضر وباقي الأيقونات">
-<input id="msg" placeholder="اكتب تعليقًا..." aria-label="اكتب تعليقًا">
-<button class="btn" id="send">إرسال</button>
-<button class="btn end" id="end">إنهاء</button>
-<button class="icon" id="like" aria-label="إعجاب">❤️</button>
-<button class="icon" id="gift" aria-label="هدية">🎁</button>
-<button class="icon" id="share" aria-label="مشاركة">⬆️</button>
-</section>
-<p class="hint">في المعاينة والبث: اضغط أي ضيف لتكبيره يسارًا، ثم اسحب صورة المضيف بإصبعك وحطّها مكان الضيف المكبر فيتبادلان المكان.</p>
-<section class="comments" id="comments"></section>
-</main>
+<div class="wrap">
+  <div class="top"><span class="live-badge">LIVE</span><h1>بث مباشر — تسعة مقاعد</h1><span class="viewers">👁 <span id="count">0</span></span></div>
+  <div class="controls">
+    <input type="text" id="myname" maxlength="24" aria-label="اسمك">
+    <button id="start">📷 فتح البث المرئي</button>
+    <button id="cam" class="ghost" disabled>إيقاف الكاميرا</button>
+    <button id="mic" class="ghost" disabled>كتم الصوت</button>
+    <button id="copy" class="ghost" disabled>نسخ رابط الدعوة</button>
+  </div>
+  <input id="invite" readonly hidden aria-label="رابط الدعوة">
+  <div id="status" aria-live="polite"></div>
+  <div class="grid" id="grid"></div>
+  <p class="hint">المقاعد ظاهرة دائمًا ولا تتحول لشاشة سوداء: تظهر الكاميرا فوق المقعد فور وصول صورتها. اضغط مقعد ضيف لتبديله مع المقعد الكبير.</p>
+  <div class="comments" id="comments"><div>💬 التعليقات تظهر هنا</div></div>
+  <div class="row"><input id="ctext" placeholder="اكتب تعليقًا…" maxlength="120"><button id="send">إرسال</button><button id="like" class="ghost">❤️</button></div>
+</div>
+<script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
 <script>
-const names=['المضيف','ليان','كريم','نور','يوسف','مريم',null,null,null];
-let speakingName='نور',suppressClickUntil=0;
-const grid=document.getElementById('grid'),comments=document.getElementById('comments'),slots=[];
-function addComment(who,text){const p=document.createElement('p');const b=document.createElement('b');b.textContent=who+': ';p.append(b,document.createTextNode(text));comments.prepend(p);while(comments.children.length>4)comments.lastChild.remove();}
-function fill(s,i){
- const isHost=names[i]==='المضيف',isBig=i===0,speaking=names[i]!==null&&names[i]===speakingName;
- s.className='slot'+(isBig?' big':'')+(speaking?' speaking':'')+((isHost&&!isBig)?' draggable-host':'');
- s.style.transform='';
- if(!names[i]){s.classList.add('empty');s.title='مكان فارغ، اضغط للانضمام';s.setAttribute('aria-label',s.title);s.setAttribute('aria-pressed','false');s.innerHTML='<span class="plus">+</span><span>انضم</span>';return;}
- s.title=isBig?(isHost?'المضيف الكبير على اليسار':names[i]+'، الضيف المكبر على اليسار'):isHost?'المضيف، اسحب صورته بإصبعك وحطّها مكان الضيف المكبر فيتبادلان المكان':names[i]+'، اضغط لتكبيره على اليسار';
- s.setAttribute('aria-label',s.title);s.setAttribute('aria-pressed',speaking?'true':'false');
- s.innerHTML='<span class="num">'+(i+1)+'</span><span class="mic">🎙️</span><span class="face">'+names[i][0]+'</span><span class="name">'+names[i]+(isHost?' 👑':'')+'</span>';
-}
-function refresh(){slots.forEach(fill);}
-function swapSlots(a,b){const t=names[a];names[a]=names[b];names[b]=t;refresh();}
-function activate(i){
- if(!names[i]){names[i]='أنت';speakingName='أنت';refresh();addComment('النظام','انضممت إلى البث');return;}
- if(i===0){speakingName=speakingName===names[0]?null:names[0];refresh();return;}
- if(names[i]==='المضيف'){speakingName=speakingName==='المضيف'?null:'المضيف';refresh();return;}
- speakingName=names[i];swapSlots(0,i);
-}
+const $=id=>document.getElementById(id),P=new URLSearchParams(location.search);
+const roomParam=P.get('room'),isHost=!roomParam,test=P.has('test');
+let roomId=roomParam||('live9-'+Math.random().toString(36).slice(2,8));
+let peer=null,myId=null,localStream=null,started=false;
+const names=new Map(),calls=new Map(),conns=new Map();
+$('myname').value=P.get('name')||(isHost?'المضيف':'ضيف');
+const seats=[];
 for(let i=0;i<9;i++){
- const s=document.createElement('article');s.tabIndex=0;s.setAttribute('role','button');let drag=null;
- s.addEventListener('pointerdown',e=>{
-  if(names[i]!=='المضيف'||i===0||e.button>0)return;
-  drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,over:false};
-  try{s.setPointerCapture(e.pointerId);}catch(_){}
- });
- s.addEventListener('pointermove',e=>{
-  if(!drag||e.pointerId!==drag.id)return;
-  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-  if(!drag.moved&&Math.hypot(dx,dy)<9)return;
-  drag.moved=true;e.preventDefault();
-  s.classList.add('dragging');
-  s.style.transform='translate('+dx+'px,'+dy+'px) scale(1.05)';
-  const r=slots[0].getBoundingClientRect();
-  drag.over=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
-  slots[0].classList.toggle('drop-target',drag.over);
- });
- const finishDrag=e=>{
-  if(!drag||e.pointerId!==drag.id)return;
-  const wasMoved=drag.moved,over=drag.over&&e.type==='pointerup';drag=null;
-  s.classList.remove('dragging');s.style.transform='';
-  if(slots[0])slots[0].classList.remove('drop-target');
-  if(wasMoved)suppressClickUntil=Date.now()+500;
-  if(over){speakingName='المضيف';swapSlots(0,i);addComment('النظام','تبادل المضيف والضيف المكبر المكان');}
- };
- s.addEventListener('pointerup',finishDrag);
- s.addEventListener('pointercancel',finishDrag);
- s.onclick=()=>{if(Date.now()<suppressClickUntil)return;activate(i);};
- s.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(names[i]==='المضيف'&&i!==0){speakingName='المضيف';swapSlots(0,i);}else activate(i);}};
- slots.push(s);grid.appendChild(s);fill(s,i);
+  const el=document.createElement('div');
+  el.className='seat'+(i===0?' big':'');el.style.setProperty('--h',String(140+i*36));
+  el.innerHTML='<div class="ph"><div class="face">'+(i===0?'🎥':'🪑')+'</div><div class="what">'+(i===0?'مقعد المضيف':'مقعد '+(i+1))+'</div><div class="sub">'+(i===0?'اضغط «فتح البث المرئي» لتظهر الكاميرا هنا':'مقعد فارغ — بانتظار ضيف')+'</div></div><video autoplay playsinline></video><span class="state">بانتظار</span><span class="name">'+(i===0?'المضيف':'مقعد '+(i+1))+'</span>';
+  $('grid').appendChild(el);
+  const s={el,video:el.querySelector('video'),nameEl:el.querySelector('.name'),stateEl:el.querySelector('.state'),data:null};
+  el.onclick=()=>{if(s.video.srcObject&&s.video.paused){s.video.play().catch(()=>{})}else if(i!==0&&s.data)swap(i)};
+  seats.push(s);
 }
-addComment('سارة','أهلًا بالجميع 👋');addComment('عمر','الصوت واضح، كمّل');
-const msg=document.getElementById('msg');
-function send(){const t=msg.value.trim();if(!t)return;addComment('أنت',t);msg.value='';}
-document.getElementById('send').onclick=send;
-msg.onkeydown=e=>{if(e.key==='Enter')send();};
-document.getElementById('end').onclick=()=>{speakingName=null;refresh();addComment('النظام','تم إنهاء البث');};
-document.getElementById('like').onclick=()=>{const h=document.createElement('span');h.className='heart';h.textContent='❤️';document.body.appendChild(h);setTimeout(()=>h.remove(),1900);};
-document.getElementById('gift').onclick=()=>addComment('النظام','وصلت هدية 🎁');
-document.getElementById('share').onclick=()=>addComment('النظام','تم نسخ رابط البث للمشاركة');
+function status(t){$('status').textContent=t}
+status(isHost?'المقاعد جاهزة وظاهرة. اضغط «فتح البث المرئي» واسمح بالكاميرا، فتظهر صورتك في المقعد الكبير ثم انسخ رابط الدعوة للضيوف.':'وصلتك دعوة لبث مرئي. المقاعد ظاهرة، اضغط «فتح البث المرئي» واسمح بالكاميرا للانضمام إلى مقعدك.');
+function assign(i,stream,label,peerId,local){
+  if(i<0){status('امتلأت المقاعد التسعة، لم يبق مقعد لهذا الضيف.');return}
+  const s=seats[i];s.data={stream,label,peerId,local};
+  s.nameEl.textContent=label;s.stateEl.textContent='يتصل…';
+  s.video.muted=!!local;s.video.srcObject=stream;
+  s.video.onloadeddata=()=>{s.el.classList.add('live');s.stateEl.textContent='● مباشر';updateCount()};
+  s.video.play().catch(()=>{s.stateEl.textContent='اضغط المقعد للتشغيل'});
+}
+function clearSeat(i){
+  const s=seats[i];s.data=null;s.video.srcObject=null;s.el.classList.remove('live');
+  s.nameEl.textContent=i===0?'المضيف':'مقعد '+(i+1);s.stateEl.textContent='بانتظار';updateCount();
+}
+function swap(i){const a=seats[0].data,b=seats[i].data;if(!b)return;
+  if(a)assign(i,a.stream,a.label,a.peerId,a.local);else clearSeat(i);
+  assign(0,b.stream,b.label,b.peerId,b.local);}
+function updateCount(){$('count').textContent=seats.filter(s=>s.data).length}
+function testStream(label){
+  const c=document.createElement('canvas');c.width=c.height=640;const x=c.getContext('2d');let t=0;
+  setInterval(()=>{t+=.05;const g=x.createLinearGradient(0,0,640,640);
+    g.addColorStop(0,'hsl('+((t*40)%360)+' 80% 45%)');g.addColorStop(1,'hsl('+((t*40+120)%360)+' 80% 30%)');
+    x.fillStyle=g;x.fillRect(0,0,640,640);
+    x.fillStyle='rgba(255,255,255,.85)';x.beginPath();
+    x.arc(320+Math.sin(t)*170,270+Math.cos(t*1.3)*110,85,0,7);x.fill();
+    x.fillStyle='#062b16';x.font='bold 54px system-ui';x.textAlign='center';x.fillText(label,320,540);
+    x.font='bold 34px system-ui';x.fillText(new Date().toLocaleTimeString('ar-EG'),320,595);},66);
+  return c.captureStream(30);
+}
+async function getCamera(){
+  try{return await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:1280}},audio:true})}
+  catch(e){return await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false})}
+}
+async function start(){
+  if(started)return;const name=$('myname').value.trim()||(isHost?'المضيف':'ضيف');
+  $('start').disabled=true;status(test?'وضع محاكاة: كاميرا تجريبية متحركة بدل الكاميرا الحقيقية…':'جارٍ فتح الكاميرا… اسمح بالوصول إن ظهر طلب الإذن.');
+  try{localStream=test?testStream(name):await getCamera()}
+  catch(e){$('start').disabled=false;
+    status('تعذّر فتح الكاميرا ('+e.name+'). المقاعد ما تزال ظاهرة وليست سوداء. اسمح بالكاميرا من إعدادات المتصفح ثم اضغط «فتح البث المرئي» مجددًا.');return}
+  started=true;assign(isHost?0:1,localStream,name+' (أنت)','me',true);
+  $('start').textContent='✅ الكاميرا تعمل';$('cam').disabled=$('mic').disabled=false;
+  status('كاميرتك ظاهرة الآن في مقعدك. جارٍ الاتصال بغرفة البث…');
+  initPeer(name);
+}
+function initPeer(name){
+  if(typeof Peer==='undefined'){status('كاميرتك تعمل محليًا، لكن تعذّر تحميل خدمة الاتصال بين الأجهزة. تحقق من الإنترنت وأعد تحميل الصفحة.');return}
+  peer=isHost?new Peer(roomId):new Peer();
+  peer.on('open',id=>{myId=id;
+    if(isHost){const link=location.origin+location.pathname+'?room='+roomId;
+      $('invite').hidden=false;$('invite').value=link;$('copy').disabled=false;
+      status('البث مفتوح ورقم الغرفة '+roomId+'. انسخ رابط الدعوة وأرسله للضيوف، وسيظهر كل ضيف بكاميرته في مقعد.');}
+    else{status('متصل، جارٍ الانضمام إلى المضيف…');joinHost(name)}});
+  peer.on('call',call=>{call.answer(localStream);
+    registerCall(call,call.metadata&&call.metadata.name?call.metadata.name:(call.peer===roomId?'المضيف':'ضيف'))});
+  peer.on('connection',conn=>{conns.set(conn.peer,conn);
+    conn.on('data',m=>{if(m&&m.type==='hello'){names.set(conn.peer,m.name);sendRoster()}});
+    conn.on('close',()=>{conns.delete(conn.peer);cleanupPeer(conn.peer);sendRoster()});});
+  peer.on('error',e=>{
+    if(e.type==='unavailable-id'&&isHost){roomId='live9-'+Math.random().toString(36).slice(2,8);peer.destroy();initPeer(name);return}
+    if(e.type==='peer-unavailable')status('لم يُعثر على المضيف: تأكد أن البث ما يزال مفتوحًا على جهاز المضيف وأن الرابط صحيح. كاميرتك ظاهرة في مقعدك.');
+    else status('مشكلة اتصال ('+e.type+'). كاميرتك والمقاعد ما تزال ظاهرة؛ أعد تحميل الصفحة للمحاولة مجددًا.');});
+}
+function joinHost(name){
+  const conn=peer.connect(roomId,{metadata:{name}});conns.set(roomId,conn);
+  conn.on('open',()=>conn.send({type:'hello',name}));
+  conn.on('data',m=>{if(m&&m.type==='roster'){
+    m.peers.forEach(p=>names.set(p.id,p.name));
+    m.peers.forEach(p=>{if(p.id!==myId&&myId<p.id&&!calls.has(p.id))callPeer(p.id)});}});
+  callPeer(roomId);
+}
+function sendRoster(){const list=[...names].map(([id,name])=>({id,name}));
+  conns.forEach(c=>{if(c.open)c.send({type:'roster',peers:list})});updateCount()}
+function callPeer(id){if(calls.has(id)||!localStream)return;
+  const name=$('myname').value.trim()||'ضيف';
+  registerCall(peer.call(id,localStream,{metadata:{name}}),id===roomId?'المضيف':(names.get(id)||'ضيف'))}
+function seatFor(id){
+  const found=seats.findIndex(s=>s.data&&s.data.peerId===id);if(found>=0)return found;
+  for(let i=isHost?1:2;i<9;i++)if(!seats[i].data)return i;return -1}
+function registerCall(call,label){
+  if(calls.has(call.peer))return;calls.set(call.peer,call);
+  call.on('stream',s=>{const i=(!isHost&&call.peer===roomId)?0:seatFor(call.peer);
+    assign(i,s,label,call.peer,false);
+    status('وصل فيديو «'+label+'» وظهر في مقعده. عدد المقاعد المشغولة الآن: '+seats.filter(x=>x.data).length)});
+  call.on('close',()=>cleanupPeer(call.peer));
+  call.on('error',()=>cleanupPeer(call.peer));}
+function cleanupPeer(id){calls.delete(id);names.delete(id);
+  const i=seats.findIndex(s=>s.data&&s.data.peerId===id);if(i>=0)clearSeat(i)}
+$('start').onclick=start;
+$('copy').onclick=async()=>{const v=$('invite').value;
+  try{await navigator.clipboard.writeText(v);status('نُسخ رابط الدعوة: '+v)}
+  catch(e){$('invite').select();document.execCommand('copy');status('نُسخ رابط الدعوة: '+v)}};
+$('cam').onclick=()=>{if(!localStream)return;const t=localStream.getVideoTracks()[0];
+  if(t){t.enabled=!t.enabled;$('cam').textContent=t.enabled?'إيقاف الكاميرا':'تشغيل الكاميرا'}};
+$('mic').onclick=()=>{if(!localStream)return;const t=localStream.getAudioTracks()[0];
+  if(t){t.enabled=!t.enabled;$('mic').textContent=t.enabled?'كتم الصوت':'فتح الصوت'}else status('لا يوجد صوت في هذا البث (كاميرا فقط أو محاكاة).')};
+$('send').onclick=()=>{const v=$('ctext').value.trim();if(!v)return;
+  const d=document.createElement('div');d.textContent=($('myname').value.trim()||'أنا')+': '+v;
+  $('comments').appendChild(d);$('comments').scrollTop=99999;$('ctext').value=''};
+$('ctext').onkeydown=e=>{if(e.key==='Enter')$('send').click()};
+$('like').onclick=()=>{const h=document.createElement('div');h.className='heart';h.textContent='❤️';
+  document.body.appendChild(h);setTimeout(()=>h.remove(),1700)};
+if(test)start();
+else if(navigator.permissions&&navigator.permissions.query)
+  navigator.permissions.query({name:'camera'}).then(r=>{if(r.state==='granted')start()}).catch(()=>{});
 </script>
 </body>
 </html>
