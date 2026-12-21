@@ -189,3 +189,24 @@ else if(navigator.permissions&&navigator.permissions.query)
 .seat.big{grid-column:span 4;grid-row:span 8}
 .seat:not(.big) .ph .sub{display:none}
 </style>
+
+<script>
+/* محاكاة جهاز ثانٍ: إطار ضيف تجريبي ينضم لنفس الغرفة لإثبات الاتصال */
+(function(){
+  if(new URLSearchParams(location.search).has('room'))return;
+  var b=document.createElement('button');b.className='ghost';b.textContent='🖥️ محاكاة جهاز ثانٍ';
+  b.onclick=function(){
+    var inv=document.getElementById('invite').value;
+    if(!inv){document.getElementById('status').textContent='افتح البث المرئي أولًا حتى يظهر رابط الدعوة، ثم اضغط محاكاة جهاز ثانٍ.';return}
+    if(document.getElementById('simframe'))return;
+    var room=new URL(inv).searchParams.get('room');
+    var f=document.createElement('iframe');f.id='simframe';f.title='جهاز ثانٍ للمحاكاة';
+    f.allow='camera;microphone;autoplay';
+    f.style.cssText='width:100%;height:780px;border:2px dashed #00e676;border-radius:16px;margin-top:12px;background:#04150d';
+    f.src=location.pathname+'?room='+room+'&test=1&v=3&name='+encodeURIComponent('ضيف-محاكاة');
+    document.querySelector('.wrap').appendChild(f);f.scrollIntoView();};
+  document.querySelector('.controls').appendChild(b);
+  if(new URLSearchParams(location.search).has('sim')){
+    var iv=setInterval(function(){if(document.getElementById('invite').value){clearInterval(iv);b.click()}},500);}
+})();
+</script>
